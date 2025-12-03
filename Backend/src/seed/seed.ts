@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import bcrypt from "bcrypt";
-import User from "../src/models/User";
-import Employee from "../src/models/Employee";
+import User from "../models/User";
+import Employee from "../models/Employee";
 
 dotenv.config();
 
