@@ -22,7 +22,6 @@ export function AuthProvider({ children }: any) {
       try {
         setUser(JSON.parse(u));
       } catch {
-        // bad value in storage; reset
         localStorage.removeItem("user");
       }
     }
@@ -48,7 +47,6 @@ export function AuthProvider({ children }: any) {
       queryClient.clear();
     } catch {}
     if (typeof window !== "undefined") {
-      // Fallback hard navigation to ensure UI updates across routes
       window.location.assign("/login");
     }
   }

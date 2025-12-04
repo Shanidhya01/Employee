@@ -214,8 +214,6 @@ export default function ShiftsPage() {
           </div>
         </div>
       </div>
-
-      {/* Click outside to close filter */}
       {showFilters && (
         <div 
           className="fixed inset-0 z-10"

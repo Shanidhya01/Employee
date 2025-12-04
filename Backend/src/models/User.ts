@@ -5,7 +5,7 @@ interface IUser {
   email: string;
   password: string;
   role: "ADMIN" | "USER";
-  employeeId?: Types.ObjectId | null; // allow undefined or null
+  employeeId?: Types.ObjectId | null; 
 }
 
 const UserSchema = new Schema<IUser>(
@@ -14,7 +14,7 @@ const UserSchema = new Schema<IUser>(
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     role: { type: String, enum: ["ADMIN", "USER"], required: true },
-    employeeId: { type: Schema.Types.ObjectId, ref: "Employee", default: undefined } // prefer undefined over null
+    employeeId: { type: Schema.Types.ObjectId, ref: "Employee", default: undefined } 
   },
   { timestamps: true }
 );

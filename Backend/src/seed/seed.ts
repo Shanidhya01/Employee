@@ -10,7 +10,6 @@ async function seed() {
   try {
     await mongoose.connect(process.env.MONGO_URI!);
     console.log("Connected to MongoDB for seeding");
-    // ================================
     const adminEmail = "hire-me@anshumat.org";
     const adminPassword = "HireMe@2025!";
 
@@ -24,12 +23,11 @@ async function seed() {
         email: adminEmail,
         password: hashed,
         role: "ADMIN",
-        // employeeId: null
       });
 
-      console.log("✔ Admin user created:", adminEmail);
+      console.log("Admin user created:", adminEmail);
     } else {
-      console.log("✔ Admin already exists");
+      console.log("Admin already exists");
     }
 
     const userEmail = "employee@example.com";
@@ -47,9 +45,9 @@ async function seed() {
         role: "USER"
       });
 
-      console.log("✔ Normal user created:", userEmail);
+      console.log("Normal user created:", userEmail);
     } else {
-      console.log("✔ Normal user already exists");
+      console.log("Normal user already exists");
     }
 
     const employeeExists = await Employee.findOne({ userId: normalUser._id });
@@ -65,15 +63,15 @@ async function seed() {
       normalUser.employeeId = emp._id;
       await normalUser.save();
 
-      console.log("✔ Employee created and linked to user");
+      console.log("Employee created and linked to user");
     } else {
-      console.log("✔ Employee already linked");
+      console.log("Employee already linked");
     }
 
-    console.log("🎉 Seeding completed!");
+    console.log("Seeding completed!");
     process.exit(0);
   } catch (err) {
-    console.error("❌ Seeding error:", err);
+    console.error("Seeding error:", err);
     process.exit(1);
   }
 }

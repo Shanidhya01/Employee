@@ -11,7 +11,7 @@ import {
   CalendarIcon,
   ClockIcon,
   UserIcon,
-  XMarkIcon
+  XMarkIcon,
 } from "@heroicons/react/24/outline";
 
 export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
@@ -24,10 +24,10 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
     queryKey: ["shifts", dateFilter],
     queryFn: async () => {
       const res = await API.get("/shifts", {
-        params: dateFilter ? { date: dateFilter } : {}
+        params: dateFilter ? { date: dateFilter } : {},
       });
       return res.data;
-    }
+    },
   });
 
   const openDeleteModal = (shift: any) => {
@@ -42,12 +42,12 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
 
   async function handleDelete() {
     if (!selectedShift) return;
-    
+
     setDeletingId(selectedShift._id);
     try {
       await API.delete(`/shifts/${selectedShift._id}`);
       toast.success("Shift deleted successfully", {
-        icon: <CheckCircleIcon className="w-5 h-5" />
+        icon: <CheckCircleIcon className="w-5 h-5" />,
       });
       refetch();
     } catch (err: any) {
@@ -72,7 +72,7 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
       return new Date(dateString).toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
-        hour12: true
+        hour12: true,
       });
     } catch {
       return "N/A";
@@ -85,7 +85,7 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
         weekday: "short",
         year: "numeric",
         month: "short",
-        day: "numeric"
+        day: "numeric",
       });
     } catch {
       return "N/A";
@@ -109,7 +109,9 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
         <CalendarIcon className="w-12 h-12 text-slate-400 mx-auto mb-3" />
         <p className="text-slate-600 font-medium">No shifts found</p>
         <p className="text-slate-500 text-sm mt-1">
-          {dateFilter ? "No shifts for the selected date" : "Start by creating a new shift"}
+          {dateFilter
+            ? "No shifts for the selected date"
+            : "Start by creating a new shift"}
         </p>
       </div>
     );
@@ -122,20 +124,32 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
         <table className="w-full">
           <thead className="bg-gradient-to-r from-slate-50 to-slate-100 border-b border-slate-200">
             <tr>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">Employee</th>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">Date</th>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">Start Time</th>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">End Time</th>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">Duration</th>
+              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">
+                Employee
+              </th>
+              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">
+                Date
+              </th>
+              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">
+                Start Time
+              </th>
+              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">
+                End Time
+              </th>
+              <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">
+                Duration
+              </th>
               {user?.role === "ADMIN" && (
-                <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">Actions</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700">
+                  Actions
+                </th>
               )}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
             {data.map((shift: any) => (
-              <tr 
-                key={shift._id} 
+              <tr
+                key={shift._id}
                 className="hover:bg-slate-50 transition-colors"
               >
                 <td className="px-6 py-4">
@@ -144,8 +158,12 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
                       {shift.employeeId?.name?.charAt(0)?.toUpperCase()}
                     </div>
                     <div>
-                      <p className="font-medium text-slate-900">{shift.employeeId?.name}</p>
-                      <p className="text-xs text-slate-500">{shift.employeeId?.employeeCode}</p>
+                      <p className="font-medium text-slate-900">
+                        {shift.employeeId?.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {shift.employeeId?.employeeCode}
+                      </p>
                     </div>
                   </div>
                 </td>
@@ -204,8 +222,12 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
                   {shift.employeeId?.name?.charAt(0)?.toUpperCase()}
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-900">{shift.employeeId?.name}</p>
-                  <p className="text-xs text-slate-500">{shift.employeeId?.employeeCode}</p>
+                  <p className="font-semibold text-slate-900">
+                    {shift.employeeId?.name}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {shift.employeeId?.employeeCode}
+                  </p>
                 </div>
               </div>
               {user?.role === "ADMIN" && (
@@ -226,7 +248,9 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
                   <CalendarIcon className="w-3 h-3" />
                   Date
                 </p>
-                <p className="text-sm font-medium text-slate-900">{formatDate(shift.date)}</p>
+                <p className="text-sm font-medium text-slate-900">
+                  {formatDate(shift.date)}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-slate-600 mb-1 flex items-center gap-1">
@@ -239,11 +263,15 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
               </div>
               <div>
                 <p className="text-xs text-slate-600 mb-1">Start Time</p>
-                <p className="text-sm font-medium text-slate-900">{formatTime(shift.startTime)}</p>
+                <p className="text-sm font-medium text-slate-900">
+                  {formatTime(shift.startTime)}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-slate-600 mb-1">End Time</p>
-                <p className="text-sm font-medium text-slate-900">{formatTime(shift.endTime)}</p>
+                <p className="text-sm font-medium text-slate-900">
+                  {formatTime(shift.endTime)}
+                </p>
               </div>
             </div>
           </div>
@@ -257,11 +285,19 @@ export default function ShiftTable({ dateFilter }: { dateFilter?: string }) {
             <div className="flex items-center justify-center w-12 h-12 bg-red-100 rounded-full mb-4">
               <ExclamationTriangleIcon className="w-6 h-6 text-red-600" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Delete Shift?</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-2">
+              Delete Shift?
+            </h3>
             <p className="text-slate-600 text-sm mb-6">
               Are you sure you want to delete this shift for{" "}
-              <span className="font-semibold">{selectedShift.employeeId?.name}</span> on{" "}
-              <span className="font-semibold">{formatDate(selectedShift.date)}</span>? This action cannot be undone.
+              <span className="font-semibold">
+                {selectedShift.employeeId?.name}
+              </span>{" "}
+              on{" "}
+              <span className="font-semibold">
+                {formatDate(selectedShift.date)}
+              </span>
+              ? This action cannot be undone.
             </p>
             <div className="flex gap-3">
               <button
